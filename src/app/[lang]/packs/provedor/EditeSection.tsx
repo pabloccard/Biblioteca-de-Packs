@@ -39,6 +39,7 @@ export default function EditeSection({ mockupSrc }: { mockupSrc?: string }) {
           loading="lazy"
           decoding="async"
           onError={(e) => {
+            if (context.allowProvedorFallback === false) return
             if (e.currentTarget.src.includes('/provedor-v2-es/mockup-')) {
               e.currentTarget.src = '/sales-pages/provedor-v2-es/mockup.webp'
             } else if (e.currentTarget.src.includes('/provedor-v2-es/mockup.png')) {

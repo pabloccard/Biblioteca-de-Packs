@@ -110,6 +110,8 @@ export default function VersoesSection() {
     }
   }, [])
 
+  if (!content) return null
+
   return (
     <section className="v2-versoes">
       <div className="v2-versoes-content">

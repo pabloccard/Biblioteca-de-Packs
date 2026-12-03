@@ -39,7 +39,7 @@ export default function BgCards({ section, cards }: BgCardsProps) {
                   loading="lazy"
                   decoding="async"
                   onError={(e) => {
-                    if (!e.currentTarget.src.includes('/provedor-v2/artes/')) {
+                    if (context.allowProvedorFallback !== false && !e.currentTarget.src.includes('/provedor-v2/artes/')) {
                       e.currentTarget.src = src.replace(
                         '/provedor-v2-es/',
                         '/provedor-v2/'

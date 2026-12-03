@@ -132,8 +132,14 @@ export default function HeroSection() {
             {content.titleBefore} <br />
             {content.titleMid} <br />
             <span className="v2-highlight">
-              {content.titleHighlight} <br />
-              {content.titleHighlight2}
+              {content.titleHighlight}
+              {content.titleHighlight2 ? (
+                <>
+                  {' '}
+                  <br />
+                  {content.titleHighlight2}
+                </>
+              ) : null}
             </span>
           </h1>
         </div>
@@ -157,7 +163,7 @@ export default function HeroSection() {
                     fetchPriority={isPriority ? 'high' : 'low'}
                     decoding="async"
                     onError={(e) => {
-                      if (!e.currentTarget.src.includes('/provedor-v2/artes/')) {
+                      if (context.allowProvedorFallback !== false && !e.currentTarget.src.includes('/provedor-v2/artes/')) {
                         e.currentTarget.src = src.replace('/provedor-v2-es/', '/provedor-v2/')
                       }
                     }}

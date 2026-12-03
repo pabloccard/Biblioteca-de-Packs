@@ -24,6 +24,7 @@ interface PacksThemeConfig {
   sectionBgCards?: Record<SectionBgName, string[]>
   versoesCovers?: string[]
   feedbackCards?: string[]
+  allowProvedorFallback?: boolean
   content: ProvedorContent
 }
 
@@ -41,6 +42,7 @@ const PacksContext = createContext<PacksThemeConfig>({
   sectionBgCards: SECTION_BG_CARDS,
   versoesCovers: VERSOES_COVERS,
   feedbackCards: FEEDBACK_CARDS,
+  allowProvedorFallback: true,
   content: defaultContent,
 })
 
@@ -53,6 +55,10 @@ export function PacksProvider({
   facilEdicaoScreenshot,
   suporteBanner,
   autoralBg,
+  feedbackCards: customFeedbackCards,
+  artesCount,
+  content: customContent,
+  allowProvedorFallback = true,
   cacheBust = true,
 }: {
   children: React.ReactNode
@@ -63,6 +69,10 @@ export function PacksProvider({
   facilEdicaoScreenshot?: string
   suporteBanner?: string
   autoralBg?: string
+  feedbackCards?: string[]
+  artesCount?: number
+  content?: ProvedorContent
+  allowProvedorFallback?: boolean
   cacheBust?: boolean
 }) {
   const isEs = lang === 'es'
@@ -74,7 +84,7 @@ export function PacksProvider({
         ? `/sales-pages/provedor-v2/artes-${theme}`
         : '/sales-pages/provedor-v2/artes')
   const resolvedArtesFolder = artesFolder || defaultArtesFolder
-  const content = getProvedorContent(lang)
+  const content = customContent || getProvedorContent(lang)
 
   // Query param para garantir que novas imagens nunca fiquem presas em cache do navegador
   const query = cacheBust ? `?v=${theme}-${lang}` : ''
@@ -143,13 +153,19 @@ export function PacksProvider({
     ? Array.from({ length: 13 }, (_, i) => `/sales-pages/provedor-v2-es/versao-cover-${i + 1}.webp${query}`)
     : VERSOES_COVERS.map((src) => `${src}${query}`)
 
-  // 6. Feedbacks (5 feedbacks no ES, 6 feedbacks no PT)
-  const feedbackCards = isEs
-    ? Array.from({ length: 5 }, (_, i) => `/sales-pages/provedor-v2-es/feedbacks/feedback-${i + 1}.webp${query}`)
-    : FEEDBACK_CARDS.map((src) => `${src}${query}`)
+  // 6. Feedbacks (5 feedbacks no ES, 6 feedbacks no PT ou customizado)
+  const feedbackCards = customFeedbackCards
+    ? customFeedbackCards.map((src) => `${src}${query}`)
+    : isEs
+      ? Array.from({ length: 5 }, (_, i) => `/sales-pages/provedor-v2-es/feedbacks/feedback-${i + 1}.webp${query}`)
+      : FEEDBACK_CARDS.map((src) => `${src}${query}`)
 
-  // Carrossel de 24 artes respeitando o CARROSSEL_ARTES_IDS de cardsConfig.ts
-  const carrosselArtes = CARROSSEL_ARTES_IDS.map(
+  // Carrossel de artes respeitando artesCount ou CARROSSEL_ARTES_IDS de cardsConfig.ts
+  const artesIds = artesCount
+    ? Array.from({ length: artesCount }, (_, i) => i + 1)
+    : CARROSSEL_ARTES_IDS
+
+  const carrosselArtes = artesIds.map(
     (id) => `${resolvedArtesFolder}/${id}.webp${query}`
   )
 
@@ -175,6 +191,7 @@ export function PacksProvider({
         sectionBgCards,
         versoesCovers,
         feedbackCards,
+        allowProvedorFallback,
         content,
       }}
     >

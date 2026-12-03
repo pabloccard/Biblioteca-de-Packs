@@ -12,7 +12,7 @@ export interface ProvedorContent {
     subtitle: string
     desc: string
   }
-  versoes: {
+  versoes?: {
     badge: string
     titleBefore: string
     highlight: string
@@ -133,10 +133,10 @@ export const PROVEDOR_I18N: Record<'pt' | 'es', ProvedorContent> = {
       desc: 'Quem já usa nossos pacotes no dia a dia sabe que na prática não tem segredo nem perda de tempo: você recebe o acesso na hora, coloca os dados do seu provedor em poucos cliques e já bota as artes para rodar.',
     },
     oferta: {
-      badge: 'Oferta Black Friday',
+      badge: 'Oferta de Natal',
       titleBefore: 'Garanta o pack',
       titleMid: 'com desconto',
-      highlight: 'de Black Friday',
+      highlight: 'de Natal',
       benefits: [
         '24 artes prontas para editar',
         '24 legendas prontas inclusas',
@@ -255,10 +255,10 @@ export const PROVEDOR_I18N: Record<'pt' | 'es', ProvedorContent> = {
       desc: 'Quienes ya utilizan nuestros packs en su día a día saben que no hay complicaciones ni pérdida de tiempo: recibes acceso inmediato, colocas los datos de tu empresa en pocos clics y ya tienes todo listo para publicar.',
     },
     oferta: {
-      badge: 'Oferta Black Friday',
+      badge: 'Oferta de Navidad',
       titleBefore: 'Llévate el pack',
       titleMid: 'con descuento',
-      highlight: 'de Black Friday',
+      highlight: 'de Navidad',
       benefits: [
         '24 plantillas listas para editar',
         '24 textos listos para publicar',
@@ -272,7 +272,7 @@ export const PROVEDOR_I18N: Record<'pt' | 'es', ProvedorContent> = {
       priceCurrent: 'US$ 9.99',
       priceUnique: 'pago único',
       ctaText: 'Quiero mi pack ahora',
-      checkoutUrl: 'https://pay.hotmart.com/M108602508F?checkoutMode=10&offDiscount=BLACKFRIDAY',
+      checkoutUrl: 'https://pay.hotmart.com/M108602508F?checkoutMode=10&offDiscount=FELIZNAVIDAD',
       selos: {
         segura: 'Compra\nSegura',
         privacidade: 'Privacidad\nProtegida',

@@ -36,6 +36,7 @@ export default function FeedbacksSection() {
                   loading="lazy"
                   decoding="async"
                   onError={(e) => {
+                    if (context.allowProvedorFallback === false) return
                     if (e.currentTarget.src.includes('/provedor-v2-es/feedbacks/feedback-') && e.currentTarget.src.includes('.webp')) {
                       e.currentTarget.src = e.currentTarget.src.replace('.webp', '.png')
                     } else if (!e.currentTarget.src.includes('/provedor-v2/feedback-')) {

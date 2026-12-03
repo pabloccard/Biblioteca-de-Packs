@@ -37,6 +37,7 @@ export default function FacilEdicaoSection() {
             loading="lazy"
             decoding="async"
             onError={(e) => {
+              if (context.allowProvedorFallback === false) return
               if (
                 e.currentTarget.src.includes(
                   '/provedor-v2-es/facil-edicao-screenshot.webp'

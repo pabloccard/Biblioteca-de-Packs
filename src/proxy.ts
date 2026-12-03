@@ -53,7 +53,7 @@ export function proxy(request: NextRequest) {
   if (currentLocale) {
     // Se o usuário acessou uma rota com idioma X, mas o idioma registrado no cookie é Y,
     // e ele ESTÁ logado, redirecionamos para o idioma correto dele (exceto páginas de vendas /packs/).
-    if (memberLangCookie && memberLangCookie !== currentLocale && !pathname.includes('/packs/') && !pathname.includes('provedor')) {
+    if (memberLangCookie && memberLangCookie !== currentLocale && !pathname.includes('/packs/') && !pathname.includes('provedor') && !pathname.includes('burger')) {
       request.nextUrl.pathname = pathname.replace(`/${currentLocale}`, `/${memberLangCookie}`)
       return NextResponse.redirect(request.nextUrl)
     }
@@ -62,7 +62,7 @@ export function proxy(request: NextRequest) {
 
   // 3. Detecção do idioma para rotas na raiz ou sem locale (ex: '/')
   const acceptLanguage = request.headers.get('accept-language') || ''
-  const isSalesPage = pathname.includes('/packs/') || pathname.includes('provedor')
+  const isSalesPage = pathname.includes('/packs/') || pathname.includes('provedor') || pathname.includes('burger')
 
   // Para páginas de vendas, prioriza o idioma real do navegador do visitante (evita cookie de teste antigo)
   const preferredLocale = isSalesPage
